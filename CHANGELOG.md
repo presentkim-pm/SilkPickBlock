@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0 (2026-12-01)
+
+### ✨ Features
+- Picking a block with its tile data (`Ctrl` + pick) now shows "Copied with block data" on the action bar, in the
+  player's language (English and Korean), and plays a short click sound. Nothing is shown when no data was copied.
+- Adds the `presentkim/libmultilingual` dependency for the per-player messages.
+
 ## 2.1.0
 
 ### 🐛 Fixes

@@ -36,6 +36,7 @@
 - **Highlights**
   - Block picked while keeping its original state.
   - Supports data copy from tile blocks, e.g. chest, furnace, etc. (`Ctrl` + pick, `silkpickblock.nbt` permission).
+  - Tells you when the tile data was copied: an action bar message in your language (English, Korean) and a click sound.
   - Primarily useful for picking farmland or copying chests.
 
 ---
