@@ -31,9 +31,11 @@
 - **What it does**
   - While sneaking (holding `Shift`), the pick-item function (`mouse wheel`) picks the block while preserving its
     original state, e.g. a farmland block, or a chest with its contents.
+  - In creative mode, the tile data (chest contents, sign text, ...) is copied only when you pick with `Ctrl` held
+    (the vanilla "pick block with data") and you have the `silkpickblock.nbt` permission (`op` by default).
 - **Highlights**
   - Block picked while keeping its original state.
-  - Supports data copy from tile blocks, e.g. chest, furnace, etc.
+  - Supports data copy from tile blocks, e.g. chest, furnace, etc. (`Ctrl` + pick, `silkpickblock.nbt` permission).
   - Primarily useful for picking farmland or copying chests.
 
 ---

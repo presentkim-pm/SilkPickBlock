@@ -2,8 +2,13 @@
 name: SilkPickBlock
 main: kim\present\silkpickblock\Main
 src-namespace-prefix: kim\present\silkpickblock
-version: 2.0.0
+version: 2.1.0
 api: [ 5.51.0 ]
 author: PresentKim
 description: Pick block while preserving in its original state!
+
+permissions:
+  silkpickblock.nbt:
+    description: Copy the tile data (chest contents, sign text, ...) when picking a block with Ctrl in creative mode
+    default: op
 ...
