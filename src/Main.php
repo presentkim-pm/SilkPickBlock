@@ -27,10 +27,12 @@ declare(strict_types=1);
 
 namespace kim\present\silkpickblock;
 
+use kim\present\libmultilingual\traits\MultilingualPluginTrait;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerBlockPickEvent;
 use pocketmine\item\ItemBlock;
 use pocketmine\plugin\PluginBase;
+use pocketmine\world\sound\ClickSound;
 
 use function count;
 use function is_dir;
@@ -38,6 +40,8 @@ use function rmdir;
 use function scandir;
 
 final class Main extends PluginBase implements Listener{
+    use MultilingualPluginTrait;
+
     /** Permission to copy the tile data of the picked block in creative mode */
     public const PERMISSION_NBT = "silkpickblock.nbt";
 
@@ -90,6 +94,8 @@ final class Main extends PluginBase implements Listener{
                 return;
             }
         }else{
+            $copiedTileData = false;
+
             /**
              * Copy the tile data (chest contents, sign text, ...) only when the client asked for it (Ctrl + pick block)
              * and the player is allowed to, like the vanilla pick block. The server puts it on the result item then.
@@ -98,6 +104,7 @@ final class Main extends PluginBase implements Listener{
             if($tileData !== null && $player->hasPermission(self::PERMISSION_NBT)){
                 $pickItem->setCustomBlockData($tileData);
                 $pickItem->setLore(["+(DATA)"]);
+                $copiedTileData = true;
             }
 
             // If player doesn't have pick item, give item to players
@@ -110,6 +117,12 @@ final class Main extends PluginBase implements Listener{
                     $pickSlot = $firstEmpty;
                 }
                 $inventory->setItem($pickSlot, $pickItem);
+
+                // Let the player know that the tile data came along
+                if($copiedTileData){
+                    $player->sendActionBarMessage($this->translate("silkpickblock.copied", [], $player));
+                    $player->getWorld()->addSound($player->getPosition(), new ClickSound(), [$player]);
+                }
             }
         }
 
