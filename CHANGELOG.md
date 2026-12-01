@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0
+
+### 🐛 Fixes
+- In creative mode every sneaking pick copied the tile data of the block, so any creative player could duplicate a
+  chest with all its contents with a plain middle click. The data is now copied only when the client asks for it
+  (`Ctrl` + pick, like the vanilla pick block) and the player has the new `silkpickblock.nbt` permission (`op` by
+  default). Without it the block is still picked with its original state, but empty.
+
 ## 2.0.0 (2026-11-27)
 
 The Poggit plugin version for the original [pmmp/PocketMine-MP](https://github.com/pmmp/PocketMine-MP) 5.x (1.0.1) is kept

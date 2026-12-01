@@ -27,11 +27,9 @@ declare(strict_types=1);
 
 namespace kim\present\silkpickblock;
 
-use pocketmine\block\tile\Tile;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerBlockPickEvent;
 use pocketmine\item\ItemBlock;
-use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\plugin\PluginBase;
 
 use function count;
@@ -40,6 +38,8 @@ use function rmdir;
 use function scandir;
 
 final class Main extends PluginBase implements Listener{
+    /** Permission to copy the tile data of the picked block in creative mode */
+    public const PERMISSION_NBT = "silkpickblock.nbt";
 
     protected function onEnable() : void{
         /**
@@ -90,15 +90,14 @@ final class Main extends PluginBase implements Listener{
                 return;
             }
         }else{
-            // If the provided block is a tile object, store tile data into the item's NBT
-            $pos = $block->getPosition();
-            $tile = $pos->getWorld()->getTile($pos);
-            if($tile instanceof Tile){
-                $nbt = $tile->getCleanedNBT();
-                if($nbt instanceof CompoundTag){
-                    $pickItem->setCustomBlockData($nbt);
-                    $pickItem->setLore(["+(DATA)"]);
-                }
+            /**
+             * Copy the tile data (chest contents, sign text, ...) only when the client asked for it (Ctrl + pick block)
+             * and the player is allowed to, like the vanilla pick block. The server puts it on the result item then.
+             */
+            $tileData = $event->getResultItem()->getCustomBlockData();
+            if($tileData !== null && $player->hasPermission(self::PERMISSION_NBT)){
+                $pickItem->setCustomBlockData($tileData);
+                $pickItem->setLore(["+(DATA)"]);
             }
 
             // If player doesn't have pick item, give item to players

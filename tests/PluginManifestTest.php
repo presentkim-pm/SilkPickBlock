@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace kim\present\silkpickblock\tests;
 
+use kim\present\silkpickblock\Main;
 use PHPUnit\Framework\TestCase;
 use pocketmine\plugin\PluginBase;
 
@@ -36,6 +37,11 @@ final class PluginManifestTest extends TestCase{
         self::assertIsArray($composer);
         self::assertSame($prefix . '\\', array_key_first($composer['autoload']['psr-4']));
         self::assertSame($prefix . '\\Main', self::manifest()['main']);
+    }
+
+    public function testNbtPermissionIsDeclared() : void{
+        $yml = (string) file_get_contents(dirname(__DIR__) . '/plugin.yml');
+        self::assertStringContainsString("  " . Main::PERMISSION_NBT . ":\n", $yml);
     }
 
     public function testTargetsTheAxolotlApi() : void{
